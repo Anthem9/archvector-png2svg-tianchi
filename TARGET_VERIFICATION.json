@@ -1,0 +1,269 @@
+{
+  "sprint_id": "cash_sprint_20",
+  "project_name": "ArchVector-PNG2SVG",
+  "verified_at_utc": "2026-12-27T15:08:34Z",
+  "competition": {
+    "platform": "Alibaba Tianchi",
+    "race_id": 532537,
+    "name": "第二届国际工程智能大赛-工程智能图模CAD+赛道：工程图纸矢量重建（PNG2SVG）",
+    "url": "https://tianchi.aliyun.com/competition/entrance/532537/introduction",
+    "paired_track_race_id": 532538,
+    "paired_track_url": "https://tianchi.aliyun.com/competition/entrance/532538/introduction",
+    "prize_pool_this_race_rmb_pretax": 50000,
+    "prize_breakdown_rmb_pretax": {
+      "first_prize": {
+        "teams": 1,
+        "amount_rmb": 25000
+      },
+      "second_prize": {
+        "teams": 1,
+        "amount_rmb": 15000
+      },
+      "third_prize": {
+        "teams": 1,
+        "amount_rmb": 10000
+      }
+    },
+    "track_combined_prize_pool_rmb_pretax": 100000,
+    "currency": "CNY",
+    "team_size_range": [
+      1,
+      5
+    ],
+    "registered_teams_count": 845,
+    "preliminary_deadline_cst": "2027-02-15 23:59:59",
+    "final_code_submission_deadline_cst": "2027-02-26 23:59:59",
+    "race_end_time_cst": "2027-03-11 23:59:59",
+    "final_results_announcement_cst": "2027-03-12",
+    "top_k_advance_to_final": 10,
+    "daily_submission_limit": 3,
+    "final_round_environment": "Air-gapped intranet without public internet access; automated code execution without manual intervention or hardcoding"
+  },
+  "live_api_verification": {
+    "detail_endpoint": "https://tianchi.aliyun.com/v3/proxy/competition/api/race/getDetail?raceId=532537",
+    "dataset_endpoint": "https://tianchi.aliyun.com/v3/proxy/competition/api/race/queryInformation?raceId=532537",
+    "leaderboard_endpoint": "https://tianchi.aliyun.com/v3/proxy/competition/api/race/rank/list?raceId=532537&season=0&pageNum=1&pageSize=20",
+    "season_id": 1938,
+    "seasons": [
+      {
+        "hasLeaderBoard": true,
+        "applyEndTime": "Mon Feb 15 23:59:59 CST 2027",
+        "seasonId": 1938,
+        "sourceType": 0,
+        "seasonName": "初赛",
+        "seasonNameEn": "",
+        "seasonNum": 0,
+        "applyStartTime": "Mon Nov 30 00:00:00 CST 2026",
+        "permissionMask": "0000001000"
+      },
+      {
+        "hasLeaderBoard": true,
+        "applyEndTime": "Tue Mar 02 23:59:59 CST 2027",
+        "seasonId": 1939,
+        "sourceType": 0,
+        "seasonName": "复赛",
+        "seasonNameEn": "",
+        "seasonNum": 1,
+        "applyStartTime": "Tue Feb 16 00:00:00 CST 2027",
+        "permissionMask": "0000001000"
+      }
+    ],
+    "dataset_files_unauthenticated": [
+      {
+        "filePostFix": "",
+        "size": 11498997,
+        "name": "A***************************g.zip",
+        "uniqId": "VeyyRgCsBrfSz32wT5wu0l6O4snRsbu53j38TTROAxBGxATOw9loSHiHyCQWpAu7",
+        "sizeString": "10MB",
+        "url": "",
+        "fileType": 1
+      },
+      {
+        "filePostFix": "",
+        "size": 6506962,
+        "name": "A**********************g.zip",
+        "uniqId": "Qxggc3KHOrDz08FnvJol4zrxVQbNPFP6yBRE2UuUFk9hSOm8Cphtjh9sGemE277w",
+        "sizeString": "6MB",
+        "url": "",
+        "fileType": 1
+      }
+    ],
+    "dataset_expected_names_from_spec": [
+      {
+        "filename": "AI4E-2026-preliminary-png2svg.zip",
+        "problems": 20,
+        "ids": "001..020",
+        "size_bytes_observed": 11498997,
+        "role": "preliminary_test"
+      },
+      {
+        "filename": "AI4E-2026-sample-png2svg.zip",
+        "problems": 10,
+        "ids": "001..010",
+        "size_bytes_observed": 6506962,
+        "role": "public_sample_with_reference_svg"
+      }
+    ],
+    "leaderboard_snapshot": {
+      "ranked_teams_total": 439,
+      "top_10": [
+        {
+          "rank": 1,
+          "team_name": "lgbisha",
+          "score": 93.53,
+          "submit_count": 39,
+          "organization": "思漫珍珠",
+          "last_submit_cst": "2026-12-27 20:31:47"
+        },
+        {
+          "rank": 2,
+          "team_name": "101",
+          "score": 91.78,
+          "submit_count": 31,
+          "organization": "中山大学",
+          "last_submit_cst": "2026-12-26 23:53:11"
+        },
+        {
+          "rank": 3,
+          "team_name": "我们都是免费劳动力",
+          "score": 91.56,
+          "submit_count": 17,
+          "organization": "西南大学",
+          "last_submit_cst": "2026-12-27 19:30:55"
+        },
+        {
+          "rank": 4,
+          "team_name": "同济人真能飞我去",
+          "score": 91.11,
+          "submit_count": 32,
+          "organization": "同济大学",
+          "last_submit_cst": "2026-12-26 23:12:46"
+        },
+        {
+          "rank": 5,
+          "team_name": "蓝雪花",
+          "score": 91.06,
+          "submit_count": 34,
+          "organization": "长江大学",
+          "last_submit_cst": "2026-12-27 21:19:20"
+        },
+        {
+          "rank": 6,
+          "team_name": "印度豆包",
+          "score": 90.71,
+          "submit_count": 23,
+          "organization": "HomeStay",
+          "last_submit_cst": "2026-12-27 12:37:21"
+        },
+        {
+          "rank": 7,
+          "team_name": "Yun",
+          "score": 90.62,
+          "submit_count": 13,
+          "organization": null,
+          "last_submit_cst": "2026-12-27 02:27:08"
+        },
+        {
+          "rank": 8,
+          "team_name": "YanLab",
+          "score": 90.57,
+          "submit_count": 15,
+          "organization": "山西工程技术学院",
+          "last_submit_cst": "2026-12-26 18:33:55"
+        },
+        {
+          "rank": 9,
+          "team_name": "人类高质量png",
+          "score": 90.49,
+          "submit_count": 15,
+          "organization": "桃花庵",
+          "last_submit_cst": "2026-12-27 20:31:34"
+        },
+        {
+          "rank": 10,
+          "team_name": "SUPERSUN",
+          "score": 90.44,
+          "submit_count": 21,
+          "organization": "西安交通大学",
+          "last_submit_cst": "2026-12-26 14:35:38"
+        }
+      ]
+    }
+  },
+  "official_svg_and_scoring_spec": {
+    "allowed_primitives": [
+      "line",
+      "path (single constant-radius circular arc)",
+      "circle",
+      "text"
+    ],
+    "forbidden_or_disqualifying": [
+      "Unparseable XML",
+      "Missing xmlns=\"http://www.w3.org/2000/svg\" on root <svg>",
+      "width, height, or viewBox mismatch with input PNG pixel dimensions",
+      "Embedded or external image/resource references",
+      "Rectangles/polylines must be decomposed into individual <line> elements",
+      "Each <path> must represent only one constant-radius arc",
+      "Geometry groups with transform attribute are ignored as a whole",
+      "Text transforms set via style or CSS are ignored (must be transform attribute directly on <text>)"
+    ],
+    "coordinate_system": "Top-left origin (0,0), X right, Y down, absolute pixel coordinates matching input PNG WxH",
+    "geometric_tolerance_px": 4.0,
+    "scoring_weights": {
+      "vector_primitive_matching_f1": 0.4,
+      "engineering_semantic_category_macro_f1": 0.3,
+      "rendered_drawing_consistency_f1": 0.2,
+      "text_recognition_and_localization_f1": 0.1
+    },
+    "text_matching_criteria": {
+      "character_normalization": "Equivalent engineering symbols normalized (e.g. 6B25 == 6Φ25)",
+      "max_center_offset_ratio_of_ref_font_size": 0.5,
+      "font_size_ratio_bounds": [
+        0.5,
+        2.0
+      ],
+      "max_orientation_error_deg": 30.0
+    },
+    "target_30_semantic_classes": [
+      "grid",
+      "single_leaf_door",
+      "double_leaf_door",
+      "unequal_leaf_double_door",
+      "other_door",
+      "elevator",
+      "stairs",
+      "sink",
+      "urinal",
+      "toilet",
+      "bathtub",
+      "squat_toilet",
+      "other_plumbing_fixture",
+      "drain",
+      "table",
+      "chair",
+      "bed",
+      "sofa",
+      "opening",
+      "glass",
+      "wall",
+      "concrete_column",
+      "steel_column",
+      "concrete_beam",
+      "steel_beam",
+      "parking_space",
+      "foundation",
+      "pile",
+      "rebar",
+      "fire_hydrant"
+    ],
+    "general_annotation_class": "annotation",
+    "unlabeled_auxiliary_note": "Title blocks, drawing frames and other auxiliary framing primitives must be reconstructed cleanly without assigning a target data-semantic-name; mislabeling absent target classes penalizes macro-average semantic F1",
+    "submission_zip_requirements": {
+      "structure": "Flat ZIP root containing 001.svg through 020.svg directly with zero nested folders",
+      "valid_example": "001.svg",
+      "invalid_example": "results/001.svg"
+    }
+  },
+  "verbatim_official_introduction": "# 第二届国际工程智能大赛 · 工程智能图模 CAD+ 赛道赛制\n\n## 一、赛道概述\n\n\"工程智能图模 CAD+ 赛道\"由华建集团牵头发布，依托\"基于图模融合的泛工业矢量多模态人工智能中试基地\"。华建集团与同济大学已围绕工程智能、图模多模态大模型开展合作，合作内容包括工程矢量多模态基座模型算法与图模理解评测方法研究。\n\n本赛道下设**两个独立排名、独立评奖的赛题**：\n[<u>工程图纸矢量重建（PNG2SVG）</u>](https://tianchi.aliyun.com/competition/entrance/532537)\n[<u>基于 CAD 图纸的 BIM 重建（CAD2BIM）</u>](https://tianchi.aliyun.com/competition/entrance/532538)\n| 赛题 | 任务简介 | 输入 | 输出 |\n| --- | --- | --- | --- |\n| 工程图纸矢量重建（PNG2SVG） | 图纸解析、图元重建、工程语义标注与文字恢复 | 工程图纸 PNG 图像及配套说明 | 可编辑的 SVG 矢量图纸 |\n| 基于 CAD 图纸的 BIM 重建（CAD2BIM） | 多图纸信息提取、跨图关联、构件识别与三维重建 | 同一单体工程成套建筑与结构施工图（DXF）及配套任务说明 | 符合 IFC 标准的建筑信息模型 |\n\n两个赛题分别设置排行榜与奖项，赛题详细说明见对应赛题文件。同一参赛者可同时报名参与本赛道两个赛题。\n\n## 二、参赛对象与组队规则\n\n大赛面向全社会开放，高等院校、科研院所、相关企业、OPC（一人公司）创业团队及个人开发者均可报名参赛，鼓励人工智能研发人员与工程专业人员联合攻关。\n\n- 每支参赛队伍人数为 **1～5 人**。\n- 同一参赛者在本赛题中仅限加入一支队伍（可同时报名参与本赛道另一赛题）。\n\n## 三、赛程安排\n\n| 赛程阶段 | 时间安排 | 主要安排 |\n| --- | --- | --- |\n| 赛事启动与报名 | 2026年12月1日 | 上线赛事主页，开启报名组队，开放公开样题下载 |\n| 初赛评测开启 | 2026年12月15日 | 开放初赛测试集下载、结果提交与实时排行榜 |\n| 报名与初赛截止 | 2027年2月15日 | 截止报名组队与初赛提交，确定复赛入围名单 |\n| 方案提交与复核 | 2027年2月16日～3月11日 | 入围团队于2月26日前提交代码包及说明，开展封闭内网评测与复核 |\n| 最终结果公布 | 2027年3月12日 | 公布最终获奖名单（颁奖及展示按大赛组委会统一安排衔接） |\n\n如赛程有微调，以天池平台通知为准。\n\n## 四、比赛方式\n\n### （一）初赛：线上自动评测\n\n1. **本地环境不限**：初赛阶段不限制参赛团队在本地使用的模型与算力环境，参赛团队在本地完成推理生成结果后提交。\n2. **提交格式**：将全部初赛测试题的结果文件直接放在**单个 zip 压缩包根目录**下上传（请勿嵌套多余外层文件夹），文件名与题号对应（如 `001.ifc`、`002.svg`，题号清单随初赛测试集提供）。各赛题的提交文件类型与数量见对应赛题文件。\n3. **提交频次**：每支队伍**每天最多提交 3 次**。\n4. **排行榜规则**：实时排行榜按各队伍**历史最高总分**排序，同分按**先达成时间**排序。初赛排行榜总分为全部初赛测试题得分的算术平均值（保留两位小数，缺交赛题按 0 分计）。\n5. **晋级规则**：初赛截止后，各赛题排行榜**前 10 支队伍**进入复赛资格与代码复核。\n\n### （二）复赛：封闭内网评测与专家复核\n\n1. **代码包提交**：入围团队须按要求提交完整可运行的智能体代码包、环境依赖说明及运行指南（2027年2月26日前）。\n2. **封闭运行**：由评测方在**无公网连接的封闭内网环境**中，基于未公开测试集独立运行测试。复赛内网将统一提供指定的**国产大模型 API 接口**供参赛程序调用（具体模型列表、接口规范与硬件配置随复赛通知发布）。\n3. **自动化要求**：提交成果须由智能体或自动化程序从赛题输入独立生成，不得人工翻模、人工描图、手工修模/改图、手工补标代做或硬编码模型几何/结果。\n4. **评奖方式**：复赛综合封闭测试集运行成绩与工程专家复核结果，评定各赛题一、二、三等奖。\n5. **违规处理**：未按期提交代码包、存在人工干预或硬编码、或代码无法正常运行的，**取消晋级与获奖资格，名额按初赛排名顺延**。\n\n## 五、奖项设置\n\n\"工程智能图模 CAD+ 赛道\"赛道总奖金池为人民币 **100,000 元（税前）**，两个赛题独立评奖，每个赛题奖金池为人民币 **50,000 元（税前）**：\n\n| 奖项等级 | 获奖队伍数量（每赛题） | 奖金标准（人民币税前） |\n| --- | --- | --- |\n| 一等奖 | 1 支队伍 | 25,000 元/队 |\n| 二等奖 | 1 支队伍 | 15,000 元/队 |\n| 三等奖 | 1 支队伍 | 10,000 元/队 |\n| 合计 | 3 支队伍 | 50,000 元 |\n\n## 六、附则\n\n- 各赛题的数据集安排、评分公式与提交细则以对应赛题文件为准。\n- 如赛程有微调，以天池平台通知为准；颁奖及展示按大赛组委会统一安排衔接。",
+  "verbatim_official_information": "- **初赛测试集**　`AI4E-2026-preliminary-png2svg.zip`  \n  共 20 题（`001`～`020`），用于初赛作答和排名。\n- **公开样题**　`AI4E-2026-sample-png2svg.zip`  \n  共 10 题（`001`～`010`），含参考成果，供练习和调试，不计入排名。\n\n两套题均从 `001` 开始编号。**初赛作答以初赛测试集为准。**\n\n## 一、赛题背景\n\n工程档案利用、城市更新与既有建筑改造、设计施工协同，都需要将图纸资料转化为可编辑、可计算的工程信息。工程图纸矢量重建面向工程档案整理和改造设计中的图纸复用需求。图像形式保存的图纸难以直接修改、检索文字或提取构件信息，人工描图与录入又需逐项核对。重建可编辑图元、文字及工程语义，可减少重复描绘和信息录入，为图纸修订、版本比对、构件信息提取提供基础，也为后续三维建模准备可用的二维资料。\n\n## 二、比赛内容\n\n参赛团队研发工程图纸矢量重建智能体，以工程图纸 PNG 图像及配套说明为输入，完成图像解析、图元重建、工程语义标注、文字识别和结果校验，输出可编辑的 SVG 矢量图纸。任务涵盖建筑施工图与结构施工图。\n\n**（1）图纸解析与几何重建。** 输出仅使用直线、圆弧、圆和文字四种对象。矩形和折线拆为多条直线，每条圆弧路径只表示一段等半径圆弧。输出采用与输入图像一致的像素坐标系（左上角为原点，X 轴向右，Y 轴向下，画布宽高与输入图像像素尺寸一致），几何图元使用绝对像素坐标，几何位置容差为 4 像素。图元标签与坐标写法见公开样题说明。\n\n**（2）工程语义识别与标注。** 结合图形形态、位置关系和周边标注，区分构件轮廓、洁具家具、钢筋表达与图面标注符号，在 data-semantic-name 属性中赋予标准语义类别（30 类目标工程对象见下表，尺寸、标高及索引等通用标注归为 annotation；图框等其余辅助图元无需标注类别但须完整重建），支持按类别筛选、查询和编辑。\n\n**（3）文字恢复与图文对应。** 识别尺寸数字、轴号、构件编号、房间名称、标高和设计说明，使用 text 元素恢复为可检索、可编辑的真实文字对象，保留其内容、字号、位置及排列方向；旋转文字时，将 `transform` 直接写在 `<text>` 元素上。通过 `style` 或 CSS 设置变换的文字会被忽略。\n\n### 30 类目标工程对象\n\n| 类别名称 | 工程对象 | 类别名称 | 工程对象 |\n| --- | --- | --- | --- |\n| grid | 轴线轴网 | single_leaf_door | 单开门 |\n| double_leaf_door | 双开门 | unequal_leaf_double_door | 子母门 |\n| other_door | 其他门 | elevator | 电梯 |\n| stairs | 楼梯 | sink | 水槽 |\n| urinal | 小便池 | toilet | 马桶 |\n| bathtub | 浴缸 | squat_toilet | 蹲便器 |\n| other_plumbing_fixture | 其他洁具设备 | drain | 排水管沟及地漏 |\n| table | 桌子 | chair | 椅子 |\n| bed | 床 | sofa | 沙发 |\n| opening | 洞口 | glass | 窗与玻璃幕墙 |\n| wall | 墙体 | concrete_column | 混凝土及组合柱 |\n| steel_column | 钢柱 | concrete_beam | 混凝土梁 |\n| steel_beam | 钢梁 | parking_space | 停车位 |\n| foundation | 结构基础（独立基础、条形基础、筏板、承台等，不含设备基础） | pile | 桩 |\n| rebar | 钢筋 | fire_hydrant | 消防栓 |\n\n## 三、评判标准\n\n文件无法解析、根元素缺少 SVG 命名空间、画布尺寸或 viewBox 与输入图像不一致、嵌入或引用图片等外部资源，均属于整题级违规，该题记 0 分。单个图元的格式错误只影响该图元，带变换的几何分组整组忽略，其余合规内容正常计分。单题满分 100 分，按下表加权计算。\n\n| 评价项目 | 权重 | 判定内容与评价方法 |\n| --- | --- | --- |\n| 矢量图元匹配 | 40% | 在像素容差内匹配直线、圆弧和圆，按几何重合度计算 F1。接受共线线段合理分段、圆与互补圆弧等价表达。 |\n| 工程语义类别 | 30% | 对参考图或提交结果中出现的各目标类别分别计算 F1，再取算术平均。误标图中不存在的目标类别也计入平均。 |\n| 图面渲染一致性 | 20% | 去除文字后，将几何图元按原图尺寸渲染，比较提交线条与参考线条在容差内的双向像素覆盖，计算 F1。 |\n| 文字识别与定位 | 10% | 等价字符规范化后逐字匹配。匹配须同时满足内容一致、字符中心偏差不超过参考字高的 0.5 倍、字号为参考字高的 0.5～2.0 倍、字符朝向偏差不超过 30°。根据匹配结果计算 F1。 |\n\n## 四、数据说明\n\n本赛题基于脱敏处理的真实建筑与结构工程项目构建评测题库，题库规模为 120 题，按赛程分阶段开放与使用：\n\n- **公开样题：** 随赛事启动开放下载（10 题），包含任务输入、任务说明和参考成果，供参赛团队熟悉规范与开发调试，不计入排行榜成绩。\n- **初赛测试集：** 共 20 题，每题提供输入图像和任务说明，不提供参考成果，用于初赛线上自动评分与排名。\n- **复赛封闭测试集：** 其余赛题由评测端封闭管理，不对外开放下载，用于晋级团队方案的独立运行评测与综合复核。\n\n### 公开样题 001\n\n```\n001/\n├── input/\n│   └── drawing.png\n├── instruction.md\n└── reference.svg\n```\n\n![公开样题 001 同一区域对照。左为输入 PNG，右为参考 SVG 按工程语义类别着色](https://static.tianchi.aliyun.com/tianchi/race/images/prod/532537/1742399613835455/fetml3x4fxwtiox3.png)\n\n公开样题 001 同一区域对照。左为输入 PNG，右为参考 SVG 按工程语义类别着色。\n\n以下片段取自公开样题 `001` 的作答说明，用于演示 SVG 格式。画布和图元坐标须按各题输入填写。\n\n```xml\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"4120\" height=\"1998\"\n     viewBox=\"0 0 4120 1998\" stroke=\"black\" stroke-width=\"1.5\" fill=\"none\">\n  <line x1=\"100\" y1=\"100\" x2=\"200\" y2=\"100\" data-semantic-name=\"wall\"/>\n  <path d=\"M 200 100 A 40 40 0 0 1 240 140\" data-semantic-name=\"single_leaf_door\"/>\n  <circle cx=\"100\" cy=\"200\" r=\"15\" data-semantic-name=\"annotation\"/>\n  <text x=\"100\" y=\"250\" font-size=\"24\" fill=\"black\" stroke=\"none\">KL1</text>\n</svg>\n```\n\n在结构配筋标注中，`6B25` 与 `6Φ25` 两种写法均可识别，无需安装专用钢筋字体。\n\n## 五、提交与计分规则\n\n**（1）提交格式与频次。** 参赛团队在本地完成推理生成后，将本赛题全部初赛测试题的结果文件直接置于单个 zip 压缩包根目录下上传（请勿多层嵌套文件夹），文件名与题号一一对应，格式如 001.svg（具体题号清单随初赛测试集提供）。每支队伍每天最多提交 3 次。\n\n**初赛提交包目录示例**\n\nZIP 根目录下直接存放 `001.svg`～`020.svg` 共 20 个文件。  \n请勿按题号分设文件夹。`submission.zip` 仅为示例包名。\n\n```\nsubmission.zip\n├── 001.svg\n├── 002.svg\n├── 003.svg\n├── 004.svg\n├── 005.svg\n├── 006.svg\n├── 007.svg\n├── 008.svg\n├── 009.svg\n├── 010.svg\n├── 011.svg\n├── 012.svg\n├── 013.svg\n├── 014.svg\n├── 015.svg\n├── 016.svg\n├── 017.svg\n├── 018.svg\n├── 019.svg\n└── 020.svg\n```\n\n| 打包方式 | 第 001 题在 ZIP 内的路径 |\n| --- | --- |\n| 正确，答案位于根目录 | `001.svg` |\n| 错误，外层多套文件夹 | `results/001.svg` |\n\n**（2）排行榜计分。** 单次提交总分为该赛题全部初赛测试题得分的等权算术平均值（百分制，保留两位小数；缺交或无效输出的单题按 0 分计入平均）。实时排行榜按各队伍历史最高有效总分排序，同分按先达成时间排序。\n\n**（3）晋级规则。** 初赛截止后，本赛题排行榜前 10 支队伍进入复赛资格与代码复核。"
+}

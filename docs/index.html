@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ArchVector-PNG2SVG · 图矢智构 | Tianchi 532537 Interactive Inspector</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #111827;
+    --panel-2: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --good: #22c55e;
+    --warn: #f59e0b;
+    --bad: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #172554 60%, #0f172a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
+  .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #bae6fd;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .badge.green { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.4); color: #bbf7d0; }
+  .badge.amber { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #fde68a; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: calc(100vh - 76px);
+  }
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  aside {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .card {
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--accent);
+  }
+  select, button, input[type="range"] {
+    font-family: inherit;
+  }
+  .case-list { display: flex; flex-direction: column; gap: 6px; }
+  .case-btn {
+    width: 100%;
+    text-align: left;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.15s ease;
+  }
+  .case-btn:hover { border-color: var(--accent); }
+  .case-btn.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--accent);
+  }
+  .case-btn .sub { font-size: 11px; color: var(--muted); display: block; }
+  .case-btn .sc { font-size: 14px; font-weight: 700; color: var(--good); }
+
+  .metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .metric-box {
+    background: #0f172a;
+    border: 1px solid #263248;
+    border-radius: 8px;
+    padding: 8px;
+  }
+  .metric-box .lbl { font-size: 11px; color: var(--muted); }
+  .metric-box .val { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .metric-box .delta { font-size: 11px; color: var(--good); }
+
+  .layer-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .layer-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #0f172a;
+    cursor: pointer;
+    user-select: none;
+  }
+  .layer-chip.off { opacity: 0.35; text-decoration: line-through; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 14px;
+    overflow: hidden;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn {
+    background: #1e293b;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); font-weight: 700; }
+  .slider-wrap { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+
+  .stage-wrap {
+    flex: 1;
+    min-height: 520px;
+    background: #090e1a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+  }
+  .pane {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+  }
+  .pane:last-child { border-right: none; }
+  .pane-title {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    z-index: 10;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .viewport {
+    width: 100%;
+    height: 100%;
+    min-height: 520px;
+    position: relative;
+    cursor: grab;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  .viewport:active { cursor: grabbing; }
+  .canvas-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    user-select: none;
+    pointer-events: none;
+  }
+  .svg-container svg {
+    display: block;
+    background: transparent;
+  }
+  .curtain-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    z-index: 15;
+    pointer-events: none;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+  }
+
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 980px) {
+    .bottom-grid { grid-template-columns: 1fr; }
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 145px 1fr 110px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .bar-track {
+    height: 16px;
+    background: #0f172a;
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #263248;
+  }
+  .bar-fill-base {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    background: rgba(148, 163, 184, 0.35);
+  }
+  .bar-fill-full {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    background: linear-gradient(90deg, #0284c7, #22c55e);
+  }
+  .drop-zone {
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    background: rgba(15, 23, 42, 0.5);
+  }
+  .drop-zone.dragover { border-color: var(--accent); color: var(--text); background: rgba(56, 189, 248, 0.12); }
+  .pill-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .f1-pill {
+    font-size: 11.5px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #0f172a;
+    border: 1px solid #263248;
+  }
+  .legend-diff {
+    display: flex;
+    gap: 14px;
+    font-size: 12px;
+    align-items: center;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>ArchVector-PNG2SVG · 图矢智构</h1>
+    <p>第二届国际工程智能大赛 · 工程智能图模 CAD+ 赛道（Tianchi 532537）离线矢量重建与 4px 误差检视工作台</p>
+  </div>
+  <div class="badges">
+    <span class="badge green" id="hdrMeanScore">Mean: -- / 100</span>
+    <span class="badge">Zero-GPU · 100% Air-Gapped CPU</span>
+    <span class="badge amber">40% Vector · 30% Semantic · 20% Render · 10% Text</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="card">
+      <h2>基准测试图纸 (6 套工程 CAD)</h2>
+      <div class="case-list" id="caseList">
+        <div style="color:var(--muted);font-size:12px;">正在加载 showcase_data.json ...</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>当前图纸官方四维指标</h2>
+      <div class="metric-grid" id="metricGrid">
+        <div class="metric-box"><div class="lbl">综合得分 (100)</div><div class="val" id="mTotal">--</div><div class="delta" id="mDelta">--</div></div>
+        <div class="metric-box"><div class="lbl">矢量匹配 (40%)</div><div class="val" id="mVec">--</div><div class="delta" id="mPrims">--</div></div>
+        <div class="metric-box"><div class="lbl">语义类别 (30%)</div><div class="val" id="mSem">--</div><div class="delta" id="mTime">--</div></div>
+        <div class="metric-box"><div class="lbl">渲染一致 (20%)</div><div class="val" id="mRen">--</div><div class="delta" id="mTxt">文字: --</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>工程语义图层筛选 (点击开关)</h2>
+      <div style="display:flex;gap:6px;margin-bottom:8px;">
+        <button class="btn" style="padding:3px 8px;font-size:11px;" id="btnAllLayers">全选</button>
+        <button class="btn" style="padding:3px 8px;font-size:11px;" id="btnColorMode">语义着色: 开</button>
+      </div>
+      <div class="layer-list" id="layerList"></div>
+    </div>
+
+    <div class="card">
+      <h2>离线拖放本地 PNG / SVG</h2>
+      <div class="drop-zone" id="dropZone">
+        拖放本地 <b>.png</b> 和 <b>.svg</b> 文件至此<br/>或点击选择离线比对（零网络上传）
+        <div style="margin-top:8px;display:flex;gap:6px;justify-content:center;">
+          <input type="file" id="filePng" accept=".png,image/png" style="display:none;" />
+          <input type="file" id="fileSvg" accept=".svg,image/svg+xml" style="display:none;" />
+          <button class="btn" style="padding:4px 8px;font-size:11px;" onclick="document.getElementById('filePng').click()">选 PNG</button>
+          <button class="btn" style="padding:4px 8px;font-size:11px;" onclick="document.getElementById('fileSvg').click()">选 SVG</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <div class="btn-group">
+        <button class="btn active" data-mode="side">并排对照 (PNG | SVG)</button>
+        <button class="btn" data-mode="overlay">卷帘叠加 (Overlay)</button>
+        <button class="btn" data-mode="diff">4px 像素差异热力图</button>
+        <button class="btn" data-mode="ref">预测 vs 真值参考 SVG</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div class="slider-wrap" id="curtainWrap" style="display:none;">
+          <span>卷帘位置</span>
+          <input type="range" id="curtainRange" min="0" max="100" value="50" />
+          <span>SVG透明度</span>
+          <input type="range" id="opacityRange" min="15" max="100" value="90" />
+        </div>
+        <div class="btn-group">
+          <button class="btn" id="btnZoomIn">+</button>
+          <button class="btn" id="btnZoomOut">-</button>
+          <button class="btn" id="btnResetView">适应画布</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-wrap" id="stageWrap">
+      <div class="pane" id="paneLeft">
+        <div class="pane-title" id="titleLeft">输入栅格工程图 (PNG)</div>
+        <div class="viewport" id="vpLeft"></div>
+      </div>
+      <div class="pane" id="paneRight">
+        <div class="pane-title" id="titleRight">重建矢量图纸 (ArchVector SVG)</div>
+        <div class="viewport" id="vpRight"></div>
+      </div>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="card">
+        <h2>消融实验：ArchVector-PNG2SVG vs Naive 轮廓基线</h2>
+        <div id="ablationBars"></div>
+      </div>
+      <div class="card">
+        <h2>当前图纸各类别语义 F1 明细 & Diff 图例</h2>
+        <div class="legend-diff" style="margin-bottom:8px;">
+          <span><span class="swatch" style="background:#22c55e;"></span> 4px内精准匹配</span>
+          <span><span class="swatch" style="background:#38bdf8;"></span> 仅预测存在</span>
+          <span><span class="swatch" style="background:#f43f5e;"></span> 仅参考存在</span>
+        </div>
+        <div class="pill-grid" id="perClassPills"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const CLASS_COLORS = {
+  grid: "#e11d48", wall: "#1d4ed8", glass: "#06b6d4",
+  single_leaf_door: "#16a34a", double_leaf_door: "#15803d",
+  unequal_leaf_double_door: "#22c55e", other_door: "#4ade80",
+  concrete_column: "#7c3aed", steel_column: "#9333ea",
+  concrete_beam: "#ea580c", steel_beam: "#c2410c",
+  stairs: "#d97706", elevator: "#be123c",
+  foundation: "#854d0e", pile: "#a16207", rebar: "#dc2626",
+  parking_space: "#0284c7", opening: "#64748b",
+  annotation: "#6366f1", "": "#334155"
+};
+
+const CLASS_ZH = {
+  grid: "轴网", wall: "墙体", glass: "窗/幕墙",
+  single_leaf_door: "单开门", double_leaf_door: "双开门",
+  unequal_leaf_double_door: "子母门", concrete_column: "混凝土柱",
+  concrete_beam: "混凝土梁", stairs: "楼梯", elevator: "电梯",
+  foundation: "基础", pile: "桩", rebar: "钢筋",
+  parking_space: "停车位", annotation: "通用标注", "": "图框/未标注"
+};
+
+let DATA = null;
+let currentCase = null;
+let viewMode = "side"; // side | overlay | diff | ref
+let colorizeSemantics = true;
+let hiddenLayers = new Set();
+let zoom = 0.55, panX = 12, panY = 12;
+let dragging = false, dragStartX = 0, dragStartY = 0;
+
+function colorFor(sem) {
+  return CLASS_COLORS[sem || ""] || "#475569";
+}
+
+function applyTransform() {
+  document.querySelectorAll(".canvas-layer").forEach(el => {
+    el.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+  });
+}
+
+function fitToViewport() {
+  if (!currentCase) return;
+  const vp = document.getElementById("vpLeft");
+  const vw = vp.clientWidth || 560;
+  const vh = vp.clientHeight || 520;
+  const s = Math.min((vw - 24) / currentCase.width, (vh - 24) / currentCase.height, 1.5);
+  zoom = Math.max(0.15, s);
+  panX = Math.max(8, (vw - currentCase.width * zoom) * 0.5);
+  panY = Math.max(8, (vh - currentCase.height * zoom) * 0.5);
+  applyTransform();
+}
+
+function styleSvgNode(svgEl) {
+  if (!svgEl) return;
+  svgEl.setAttribute("width", currentCase.width);
+  svgEl.setAttribute("height", currentCase.height);
+  const els = svgEl.querySelectorAll("line, path, circle, text");
+  els.forEach(el => {
+    const sem = el.getAttribute("data-semantic-name") || "";
+    const tag = el.tagName.toLowerCase();
+    if (hiddenLayers.has(sem)) {
+      el.style.display = "none";
+      return;
+    }
+    el.style.display = "";
+    if (tag === "text") {
+      el.setAttribute("fill", colorizeSemantics ? "#0f172a" : "#000000");
+    } else {
+      el.setAttribute("stroke", colorizeSemantics ? colorFor(sem) : "#000000");
+      el.setAttribute("stroke-width", colorizeSemantics ? "2.0" : "1.5");
+    }
+  });
+}
+
+function parseSvgEl(svgText) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(svgText, "image/svg+xml");
+  const svg = doc.documentElement;
+  styleSvgNode(svg);
+  return svg;
+}
+
+function renderDiffCanvas(canvas, pngDataUri, svgText) {
+  const w = currentCase.width, h = currentCase.height;
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, w, h);
+
+  const imgPng = new Image();
+  const svgBlob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+  const svgUrl = URL.createObjectURL(svgBlob);
+  const imgSvg = new Image();
+
+  let loaded = 0;
+  function compute() {
+    loaded++;
+    if (loaded < 2) return;
+    URL.revokeObjectURL(svgUrl);
+
+    const c1 = document.createElement("canvas"); c1.width = w; c1.height = h;
+    const x1 = c1.getContext("2d"); x1.fillStyle = "#fff"; x1.fillRect(0, 0, w, h); x1.drawImage(imgPng, 0, 0, w, h);
+    const d1 = x1.getImageData(0, 0, w, h).data;
+
+    const c2 = document.createElement("canvas"); c2.width = w; c2.height = h;
+    const x2 = c2.getContext("2d"); x2.fillStyle = "#fff"; x2.fillRect(0, 0, w, h); x2.drawImage(imgSvg, 0, 0, w, h);
+    const d2 = x2.getImageData(0, 0, w, h).data;
+
+    // Build binary foreground masks
+    const m1 = new Uint8Array(w * h);
+    const m2 = new Uint8Array(w * h);
+    for (let i = 0, p = 0; i < m1.length; i++, p += 4) {
+      if (d1[p] + d1[p+1] + d1[p+2] < 610) m1[i] = 1;
+      if (d2[p] + d2[p+1] + d2[p+2] < 660) m2[i] = 1;
+    }
+
+    // Fast 3px-radius box check for visual 4px tolerance diff
+    function near(mask, x, y) {
+      const y0 = Math.max(0, y - 3), y1 = Math.min(h - 1, y + 3);
+      const x0 = Math.max(0, x - 3), x1 = Math.min(w - 1, x + 3);
+      for (let yy = y0; yy <= y1; yy++) {
+        const row = yy * w;
+        for (let xx = x0; xx <= x1; xx++) {
+          if (mask[row + xx]) return true;
+        }
+      }
+      return false;
+    }
+
+    const out = ctx.createImageData(w, h);
+    const od = out.data;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const idx = y * w + x;
+        const p = idx * 4;
+        const a = m1[idx], b = m2[idx];
+        if (!a && !b) {
+          od[p] = 248; od[p+1] = 250; od[p+2] = 252; od[p+3] = 255;
+        } else if (b && near(m1, x, y)) {
+          // Matched within tolerance -> emerald green
+          od[p] = 22; od[p+1] = 163; od[p+2] = 74; od[p+3] = 255;
+        } else if (a && near(m2, x, y)) {
+          od[p] = 34; od[p+1] = 197; od[p+2] = 94; od[p+3] = 255;
+        } else if (b) {
+          // Pred only -> cyan
+          od[p] = 2; od[p+1] = 132; od[p+2] = 199; od[p+3] = 255;
+        } else {
+          // Ref/PNG only -> rose
+          od[p] = 225; od[p+1] = 29; od[p+2] = 72; od[p+3] = 255;
+        }
+      }
+    }
+    ctx.putImageData(out, 0, 0);
+  }
+  imgPng.onload = compute;
+  imgSvg.onload = compute;
+  imgPng.src = pngDataUri;
+  imgSvg.src = svgUrl;
+}
+
+function renderStage() {
+  if (!currentCase) return;
+  const paneLeft = document.getElementById("paneLeft");
+  const paneRight = document.getElementById("paneRight");
+  const vpLeft = document.getElementById("vpLeft");
+  const vpRight = document.getElementById("vpRight");
+  const titleLeft = document.getElementById("titleLeft");
+  const titleRight = document.getElementById("titleRight");
+  const curtainWrap = document.getElementById("curtainWrap");
+
+  vpLeft.innerHTML = "";
+  vpRight.innerHTML = "";
+  curtainWrap.style.display = (viewMode === "overlay") ? "flex" : "none";
+
+  if (viewMode === "side") {
+    paneRight.style.display = "flex";
+    titleLeft.textContent = `输入栅格工程图 PNG (${currentCase.width}×${currentCase.height})`;
+    titleRight.textContent = `重建矢量图纸 SVG (${currentCase.full_metrics.pred_primitives} 图元)`;
+
+    const img = document.createElement("img");
+    img.src = currentCase.png_data_uri;
+    img.width = currentCase.width;
+    img.height = currentCase.height;
+    img.className = "canvas-layer";
+    vpLeft.appendChild(img);
+
+    const wrapSvg = document.createElement("div");
+    wrapSvg.className = "canvas-layer svg-container";
+    wrapSvg.appendChild(parseSvgEl(currentCase.pred_svg));
+    vpRight.appendChild(wrapSvg);
+  } else if (viewMode === "overlay") {
+    paneRight.style.display = "none";
+    titleLeft.textContent = `卷帘叠加检视：左侧原图 PNG | 右侧重建矢量 SVG`;
+
+    const img = document.createElement("img");
+    img.src = currentCase.png_data_uri;
+    img.width = currentCase.width;
+    img.height = currentCase.height;
+    img.className = "canvas-layer";
+    vpLeft.appendChild(img);
+
+    const pct = Number(document.getElementById("curtainRange").value);
+    const opa = Number(document.getElementById("opacityRange").value) / 100.0;
+
+    const svgClip = document.createElement("div");
+    svgClip.id = "svgOverlayClip";
+    svgClip.style.position = "absolute";
+    svgClip.style.inset = "0";
+    svgClip.style.clipPath = `inset(0 0 0 ${pct}%)`;
+    svgClip.style.opacity = String(opa);
+    svgClip.style.pointerEvents = "none";
+
+    const wrapSvg = document.createElement("div");
+    wrapSvg.className = "canvas-layer svg-container";
+    wrapSvg.appendChild(parseSvgEl(currentCase.pred_svg));
+    svgClip.appendChild(wrapSvg);
+    vpLeft.appendChild(svgClip);
+
+    const handle = document.createElement("div");
+    handle.className = "curtain-handle";
+    handle.id = "curtainHandle";
+    handle.style.left = `${pct}%`;
+    vpLeft.appendChild(handle);
+  } else if (viewMode === "diff") {
+    paneRight.style.display = "none";
+    titleLeft.textContent = `4px 容差像素差异热力图 (绿=匹配 · 蓝=仅预测 · 红=仅原图)`;
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "canvas-layer";
+    vpLeft.appendChild(canvas);
+    renderDiffCanvas(canvas, currentCase.png_data_uri, currentCase.pred_svg);
+  } else if (viewMode === "ref") {
+    paneRight.style.display = "flex";
+    titleLeft.textContent = `重建矢量图纸 (ArchVector Pred SVG)`;
+    titleRight.textContent = `参考真值矢量图纸 (Ground-Truth Ref SVG)`;
+
+    const w1 = document.createElement("div");
+    w1.className = "canvas-layer svg-container";
+    w1.appendChild(parseSvgEl(currentCase.pred_svg));
+    vpLeft.appendChild(w1);
+
+    const w2 = document.createElement("div");
+    w2.className = "canvas-layer svg-container";
+    w2.appendChild(parseSvgEl(currentCase.ref_svg || currentCase.pred_svg));
+    vpRight.appendChild(w2);
+  }
+
+  applyTransform();
+}
+
+function buildLayerChips() {
+  const list = document.getElementById("layerList");
+  list.innerHTML = "";
+  if (!currentCase) return;
+  const doc = new DOMParser().parseFromString(currentCase.pred_svg, "image/svg+xml");
+  const counts = {};
+  doc.querySelectorAll("line, path, circle").forEach(el => {
+    const sem = el.getAttribute("data-semantic-name") || "";
+    counts[sem] = (counts[sem] || 0) + 1;
+  });
+  Object.keys(counts).sort((a, b) => counts[b] - counts[a]).forEach(sem => {
+    const chip = document.createElement("span");
+    chip.className = "layer-chip" + (hiddenLayers.has(sem) ? " off" : "");
+    chip.innerHTML = `<span class="swatch" style="background:${colorFor(sem)}"></span>${CLASS_ZH[sem] || sem} (${counts[sem]})`;
+    chip.onclick = () => {
+      if (hiddenLayers.has(sem)) hiddenLayers.delete(sem);
+      else hiddenLayers.add(sem);
+      buildLayerChips();
+      renderStage();
+    };
+    list.appendChild(chip);
+  });
+}
+
+function renderMetrics() {
+  const fm = currentCase.full_metrics;
+  const bm = currentCase.baseline_metrics;
+  document.getElementById("mTotal").textContent = fm.total_score.toFixed(2);
+  document.getElementById("mDelta").textContent = bm ? `vs 基线 +${(fm.total_score - bm.total_score).toFixed(2)} 分` : "本地离线文件";
+  document.getElementById("mVec").textContent = (fm.vector_f1 * 100).toFixed(1) + "%";
+  document.getElementById("mPrims").textContent = `图元 ${fm.pred_primitives} (参考 ${fm.ref_primitives})`;
+  document.getElementById("mSem").textContent = (fm.semantic_f1 * 100).toFixed(1) + "%";
+  document.getElementById("mTime").textContent = `耗时 ${Number(currentCase.elapsed_sec || 0).toFixed(2)}s`;
+  document.getElementById("mRen").textContent = (fm.render_f1 * 100).toFixed(1) + "%";
+  document.getElementById("mTxt").textContent = `文字 F1: ${(fm.text_f1 * 100).toFixed(1)}%`;
+
+  // Per-class pills
+  const pills = document.getElementById("perClassPills");
+  pills.innerHTML = "";
+  const pc = fm.per_class_f1 || {};
+  Object.keys(pc).forEach(cls => {
+    const v = pc[cls] * 100;
+    const p = document.createElement("span");
+    p.className = "f1-pill";
+    const col = v >= 90 ? "#4ade80" : (v >= 70 ? "#fbbf24" : "#fb7185");
+    p.innerHTML = `<span class="swatch" style="background:${colorFor(cls)};margin-right:5px;"></span>${cls}: <b style="color:${col}">${v.toFixed(1)}%</b>`;
+    pills.appendChild(p);
+  });
+}
+
+function renderAblationSummary(summary) {
+  const bars = document.getElementById("ablationBars");
+  bars.innerHTML = "";
+  const rows = [
+    ["综合总分 (100%)", summary.full_mean.total_score, summary.baseline_mean.total_score],
+    ["矢量图元 F1 (40%)", summary.full_mean.vector_f1 * 100, summary.baseline_mean.vector_f1 * 100],
+    ["工程语义 F1 (30%)", summary.full_mean.semantic_f1 * 100, summary.baseline_mean.semantic_f1 * 100],
+    ["渲染一致 F1 (20%)", summary.full_mean.render_f1 * 100, summary.baseline_mean.render_f1 * 100],
+    ["文字定位 F1 (10%)", summary.full_mean.text_f1 * 100, summary.baseline_mean.text_f1 * 100],
+  ];
+  rows.forEach(([label, fv, bv]) => {
+    const row = document.createElement("div");
+    row.className = "bar-row";
+    row.innerHTML = `
+      <span>${label}</span>
+      <div class="bar-track">
+        <div class="bar-fill-full" style="width:${Math.min(100, fv)}%"></div>
+        <div class="bar-fill-base" style="width:${Math.min(100, bv)}%"></div>
+      </div>
+      <span><b style="color:#4ade80">${fv.toFixed(1)}</b> <span style="color:var(--muted)">/ ${bv.toFixed(1)}</span></span>
+    `;
+    bars.appendChild(row);
+  });
+}
+
+function selectCase(idx) {
+  currentCase = DATA.cases[idx];
+  hiddenLayers.clear();
+  document.querySelectorAll(".case-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+  renderMetrics();
+  buildLayerChips();
+  renderStage();
+  setTimeout(fitToViewport, 20);
+}
+
+// Pan & Zoom handlers on both viewports
+["vpLeft", "vpRight"].forEach(id => {
+  const vp = document.getElementById(id);
+  vp.addEventListener("mousedown", e => {
+    dragging = true;
+    dragStartX = e.clientX - panX;
+    dragStartY = e.clientY - panY;
+  });
+  vp.addEventListener("wheel", e => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.12 : 0.89;
+    zoom = Math.max(0.15, Math.min(5.0, zoom * factor));
+    applyTransform();
+  }, { passive: false });
+});
+window.addEventListener("mousemove", e => {
+  if (!dragging) return;
+  panX = e.clientX - dragStartX;
+  panY = e.clientY - dragStartY;
+  applyTransform();
+});
+window.addEventListener("mouseup", () => { dragging = false; });
+
+document.querySelectorAll(".btn[data-mode]").forEach(btn => {
+  btn.onclick = () => {
+    viewMode = btn.getAttribute("data-mode");
+    document.querySelectorAll(".btn[data-mode]").forEach(b => b.classList.toggle("active", b === btn));
+    renderStage();
+    setTimeout(fitToViewport, 20);
+  };
+});
+
+document.getElementById("curtainRange").oninput = e => {
+  const pct = e.target.value;
+  const clip = document.getElementById("svgOverlayClip");
+  const h = document.getElementById("curtainHandle");
+  if (clip) clip.style.clipPath = `inset(0 0 0 ${pct}%)`;
+  if (h) h.style.left = `${pct}%`;
+};
+document.getElementById("opacityRange").oninput = e => {
+  const clip = document.getElementById("svgOverlayClip");
+  if (clip) clip.style.opacity = String(Number(e.target.value) / 100.0);
+};
+document.getElementById("btnZoomIn").onclick = () => { zoom = Math.min(5.0, zoom * 1.2); applyTransform(); };
+document.getElementById("btnZoomOut").onclick = () => { zoom = Math.max(0.15, zoom / 1.2); applyTransform(); };
+document.getElementById("btnResetView").onclick = fitToViewport;
+document.getElementById("btnAllLayers").onclick = () => { hiddenLayers.clear(); buildLayerChips(); renderStage(); };
+document.getElementById("btnColorMode").onclick = e => {
+  colorizeSemantics = !colorizeSemantics;
+  e.target.textContent = `语义着色: ${colorizeSemantics ? "开" : "关"}`;
+  renderStage();
+};
+
+// Offline local PNG + SVG drag-and-drop loader
+let localPng = null, localSvg = null, localW = 1280, localH = 960;
+function loadLocalPair() {
+  if (!localSvg && !localPng) return;
+  currentCase = {
+    case_id: "LOCAL",
+    title: "Local Dropped Drawing",
+    width: localW,
+    height: localH,
+    elapsed_sec: 0,
+    png_data_uri: localPng || "",
+    pred_svg: localSvg || `<svg xmlns="http://www.w3.org/2000/svg" width="${localW}" height="${localH}" viewBox="0 0 ${localW} ${localH}"/>`,
+    ref_svg: localSvg || "",
+    full_metrics: { total_score: 0, vector_f1: 0, semantic_f1: 0, render_f1: 0, text_f1: 0, pred_primitives: 0, ref_primitives: 0, per_class_f1: {} },
+    baseline_metrics: null
+  };
+  if (localSvg) {
+    const doc = new DOMParser().parseFromString(localSvg, "image/svg+xml").documentElement;
+    currentCase.full_metrics.pred_primitives = doc.querySelectorAll("line,path,circle,text").length;
+    const sw = parseFloat(doc.getAttribute("width"));
+    const sh = parseFloat(doc.getAttribute("height"));
+    if (sw > 0 && sh > 0) { currentCase.width = sw; currentCase.height = sh; }
+  }
+  hiddenLayers.clear();
+  renderMetrics();
+  buildLayerChips();
+  renderStage();
+  setTimeout(fitToViewport, 20);
+}
+function handleFiles(files) {
+  Array.from(files).forEach(file => {
+    const reader = new FileReader();
+    if (file.name.toLowerCase().endsWith(".png")) {
+      reader.onload = ev => {
+        localPng = ev.target.result;
+        const im = new Image();
+        im.onload = () => { localW = im.width; localH = im.height; loadLocalPair(); };
+        im.src = localPng;
+      };
+      reader.readAsDataURL(file);
+    } else if (file.name.toLowerCase().endsWith(".svg")) {
+      reader.onload = ev => { localSvg = ev.target.result; loadLocalPair(); };
+      reader.readAsText(file);
+    }
+  });
+}
+const dz = document.getElementById("dropZone");
+dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+dz.addEventListener("drop", e => { e.preventDefault(); dz.classList.remove("dragover"); handleFiles(e.dataTransfer.files); });
+document.getElementById("filePng").onchange = e => handleFiles(e.target.files);
+document.getElementById("fileSvg").onchange = e => handleFiles(e.target.files);
+
+// Load benchmark showcase_data.json
+fetch("showcase_data.json")
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(json => {
+    DATA = json;
+    document.getElementById("hdrMeanScore").textContent =
+      `Mean: ${json.summary.full_mean.total_score.toFixed(2)} / 100 (+${json.summary.delta_total_score.toFixed(2)} vs Baseline)`;
+    renderAblationSummary(json.summary);
+    const list = document.getElementById("caseList");
+    list.innerHTML = "";
+    json.cases.forEach((c, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "case-btn";
+      btn.innerHTML = `
+        <div><b>${c.case_id} · ${c.title_zh}</b><span class="sub">${c.discipline} · ${c.width}×${c.height} · ${c.elapsed_sec}s</span></div>
+        <span class="sc">${c.full_metrics.total_score.toFixed(1)}</span>
+      `;
+      btn.onclick = () => selectCase(idx);
+      list.appendChild(btn);
+    });
+    selectCase(0);
+  })
+  .catch(() => {
+    document.getElementById("caseList").innerHTML =
+      `<div style="font-size:12px;color:var(--warn);">请通过本地 HTTP 服务打开（<code>python3 -m http.server -d docs 8000</code>）或直接拖放本地 PNG/SVG 文件至下方离线比对。</div>`;
+  });
+</script>
+</body>
+</html>

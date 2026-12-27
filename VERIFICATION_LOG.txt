@@ -1,0 +1,50 @@
+=== ArchVector-PNG2SVG (Tianchi Race 532537) Sanitized Verification Log ===
+Environment: Python 3.9+ | Zero-GPU Local CPU | 100% Air-Gapped Inference
+
+--- [1] 6-Drawing Synthetic CAD Benchmark & Ablation ---
+[001] Residential Floor Plan | Full= 95.79 (V=98.9 S=92.9 R=100.0 T=83.6) | Base= 55.55 | Delta=+40.24 | Time=1.0498s
+  [002] Structural Beam-Column Plan | Full= 93.27 (V=98.4 S=90.0 R=98.6 T=71.8) | Base= 54.88 | Delta=+38.38 | Time=0.9201s
+  [003] Office Core & Angled Plan | Full= 95.82 (V=98.5 S=96.0 R=98.9 T=78.2) | Base= 55.04 | Delta=+40.78 | Time=0.8617s
+  [004] Foundation & Pile Cap Plan | Full= 94.74 (V=100.0 S=90.8 R=100.0 T=75.3) | Base= 51.80 | Delta=+42.93 | Time=0.6967s
+  [005] Underground Garage Plan | Full= 96.94 (V=98.6 S=96.5 R=100.0 T=85.7) | Base= 56.49 | Delta=+40.45 | Time=0.8279s
+  [006] Noisy Scanned Blueprint | Full= 92.39 (V=98.0 S=87.3 R=99.5 T=70.9) | Base= 55.51 | Delta=+36.88 | Time=0.9974s
+
+[benchmark] FULL MEAN = 94.83/100 vs BASELINE = 54.88/100 (+39.94 pts) | ZIP valid=True
+[benchmark] Exported interactive inspector dataset -> docs/showcase_data.json
+
+--- [2] Air-Gapped Pure-Python Fallback (--no-tesseract) ---
+[reconstruct] drawing.png -> outputs/bench_run/001_pure_py.svg | 1280x960 | lines=199 arcs=15 circles=7 texts=20 | elapsed=0.4796s | valid=True
+
+--- [3] Flat Submission ZIP Members Audit (outputs/bench_run/submission.zip) ---
+  001.svg      | compressed=  3163 B | uncompressed= 17662 B
+  002.svg      | compressed=  1775 B | uncompressed= 14624 B
+  003.svg      | compressed=  2186 B | uncompressed= 13778 B
+  004.svg      | compressed=  1465 B | uncompressed= 10824 B
+  005.svg      | compressed=  2954 B | uncompressed= 17502 B
+  006.svg      | compressed=  3646 B | uncompressed= 18891 B
+
+--- [4] Automated Pytest Suite ---
+============================= test session starts ==============================
+platform darwin -- Python 3.9.12, pytest-7.1.1, pluggy-1.0.0 -- <HOME>/opt/anaconda3/bin/python
+cachedir: .pytest_cache
+rootdir: <HOME>/Documents/Hermes/midas-live-pipeline/hackathons/cash_sprint_20, configfile: pyproject.toml, testpaths: tests
+plugins: anyio-4.12.1
+collecting ... collected 8 items
+
+tests/test_png2svg.py::test_official_30_classes_and_text_normalization PASSED [ 12%]
+tests/test_png2svg.py::test_svg_roundtrip_and_strict_compliance PASSED   [ 25%]
+tests/test_png2svg.py::test_disqualifying_svg_violations_caught PASSED   [ 37%]
+tests/test_png2svg.py::test_flat_submission_zip_rejects_nested_folders PASSED [ 50%]
+tests/test_png2svg.py::test_algebraic_circle_fit_subpixel_accuracy PASSED [ 62%]
+tests/test_png2svg.py::test_text_evaluator_official_constraints PASSED   [ 75%]
+tests/test_png2svg.py::test_inverted_blueprint_polarity_auto_detection PASSED [ 87%]
+tests/test_png2svg.py::test_end_to_end_reconstruct_beats_baseline_and_cli_batch PASSED [100%]
+
+============================== 8 passed in 14.83s ==============================
+
+--- [5] Aggregate Official 100-Point Metric Summary ---
+Full ArchVector-PNG2SVG Mean : {"total_score": 94.83, "vector_f1": 0.9873, "semantic_f1": 0.9225, "render_f1": 0.9949, "text_f1": 0.7758}
+Naive Contour Baseline Mean  : {"total_score": 54.88, "vector_f1": 0.8903, "semantic_f1": 0.0, "render_f1": 0.9634, "text_f1": 0.0}
+Ablation Gain (Total Score)  : +39.94 points
+Flat Submission ZIP Valid    : True
+
